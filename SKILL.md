@@ -1,0 +1,73 @@
+---
+name: taste-me
+description: >-
+  Самообучаемая система визуального вкуса и дизайн-контрактов KRISCO для любых веб-приложений, лендингов, интерактивных книг, 3D-сцен, CMS и интерфейсов. Применяй при вызове /taste-me (новый проект и дизайн-контракт), /taste-me audit (апгрейд живого проекта с авто-линтером и браузерной приёмкой), /taste-me learn (фиксация и промоушен правил вкуса) или команд-модификаторов (/taste-me bolder | quieter | distill | polish | harden). Гарантирует проверенную кириллицу, инженерную физику движения, анти-шаблонность, чистый React/a11y, процедурный 3D (img2threejs + R3F) и перенос токенов в любой стек.
+metadata:
+  version: "2.0.0"
+---
+
+# Taste Me v2 — самообучаемая система вкуса KRISCO
+
+Переводит визуальный вкус в точный, проверяемый кодом и переносимый дизайн-контракт (`DESIGN.md` + токены + авто-линтер), который эволюционирует на каждой реальной правке пользователя.
+
+**Приоритеты при конфликтах:**
+`DESIGN.md` и утверждённый человеком эталон > `taste-me` > `impeccable` > инженерные скиллы библиотек.
+
+**Главный принцип работы с живыми проектами (из `impeccable`):**
+- **Refinement preserves**: точечный апгрейд сохраняет визуальный мир, тексты и поведение проекта.
+- **Redesign replaces**: редизайн меняет мир целиком и перезаписывает `DESIGN.md`, а не красит старый шаблон.
+
+## Режимы и команды-модификаторы
+
+| Вызов | Что делает |
+|---|---|
+| `/taste-me` | Новый дизайн-контракт: референсы → Design Read → 2–3 контрастных концепта → `DESIGN.md` + токены |
+| `/taste-me audit` | Апгрейд живого проекта (`Scan → Auto-lint → Diagnose → Browser Verify → Fix → Lock`) без сноса |
+| `/taste-me learn` | Извлечение правил вкуса из правок сессии → `DESIGN.md` / `learned/observations.jsonl` / `references/` / `check-taste.mjs` |
+| `/taste-me bolder` / `quieter` | Усилить характер и контраст или успокоить перегруженный экран в рамках `DESIGN.md` |
+| `/taste-me distill` / `polish` / `harden` | Убрать лишнюю сложность / сделать финишную оптическую полировку / укрепить a11y, адаптив, крайние случаи и клавиатуру |
+
+## Модули (Progressive Disclosure — читай только нужные)
+
+- [references/surface-modes.md](references/surface-modes.md) — режимы поверхности (`Read / Operate / Persuade / Experience`), шкалы `VARIANCE / MOTION / DENSITY`, правила `100svh` vs `100dvh`.
+- [references/typography-cyrillic.md](references/typography-cyrillic.md) — кириллический реестр, чёрный список латинских ловушек, `fonts.mjs`, `better-typography`.
+- [references/motion-budget.md](references/motion-budget.md) — физика движения (Emil Kowalski + GSAP + View Transitions), прерываемость, запрет `preserve-3d + opacity` flattening.
+- [references/anti-slop-krisco.md](references/anti-slop-krisco.md) — запреты KRISCO (с точными границами исключений), оптика, цвет, контекстный `:focus-visible`.
+- [references/react-craft.md](references/react-craft.md) — архитектура компонентов (`composition-patterns`), 100-пунктовый чек `web-design-guidelines`, гигиена `<dialog>`/`<details>`/`Escape`.
+- [references/3d-and-spatial.md](references/3d-and-spatial.md) — процедурные 3D-модели из 2D-референсов через `img2threejs` (`https://github.com/img2threejs/img2threejs.git`) + R3F 9.8 + GSAP camera bridge + производительность.
+- [references/system-adapters.md](references/system-adapters.md) — шаблон `DESIGN.md` и адаптеры (Vanilla CSS, Tailwind v4, React/GSAP/3D, WordPress `theme.json`, Laravel Filament).
+- **Исполняемый линтер**: `node ~/.agents/skills/taste-me/scripts/check-taste.mjs <dir>` — прогоняет измеримые правила вкуса за секунду и выдаёт `file:line`.
+- **Память самообучения**: `learned/observations.jsonl` — журнал подтверждённых правил и счётчик их промоушена.
+
+---
+
+## Режим 1: Новый дизайн-контракт (`/taste-me`)
+
+1. **Сбор сигналов**: изучи референсы (URL, скрины, видео, бренд-ассеты, `PRODUCT.md`). Если не хватает критичного — задай не больше **3 вопросов** (`ask_question`): поверхность/аудитория, 1–3 референса + 1 анти-референс, целевой стек.
+2. **Design Read и калибровка** (1 абзац до концептов): `Surface Mode` + `VARIANCE / MOTION / DENSITY` + стек.
+3. **2–3 контрастных концепта** (не «светлая vs тёмная версия одного и того же»): материал, проверенная **кириллическая** шрифтовая пара, палитра (`neutral + accent`), характер движения, плюсы и компромисс. Остановись до выбора человека.
+4. **Фиксация контракта**: проверь кириллицу через `node ~/.agents/skills/son-of-orchestrator/scripts/fonts.mjs` (если доступно), запиши `DESIGN.md`, собери слой токенов (`primitives → semantics`) под стек и добавь в `AGENTS.md` / `CLAUDE.md` проекта строку: `Before building or changing UI, read DESIGN.md.`
+
+---
+
+## Режим 2: Аудит и апгрейд живого проекта (`/taste-me audit`)
+
+1. **Scan + Auto-lint**: прочитай CSS/токены, шрифты, компоненты, `DESIGN.md` (если есть) и запусти `node ~/.agents/skills/taste-me/scripts/check-taste.mjs <dir>`.
+2. **Diagnose**: проверь проект по 6 слоям: кириллица и типографика → анти-клише KRISCO → оптика и контекстный фокус → движение и прерываемость → React/a11y (`references/react-craft.md` + `web-design-guidelines/references/command.md`) → 3D/GPU (если есть WebGL).
+3. **Report (формат из `emil-design-eng`)**: выдай компактную таблицу `| Файл:строка | Before | After | Why |` без воды.
+4. **Fix + Browser Verify (батчевая приёмка)**: примени точечные правки, прогони билд + `check-taste.mjs`, проверь живой UI в браузере на десктопе (`1440×900`) и мобильном (`390×844`): переходы, `Escape` в диалогах/меню, отсутствие горизонтального скролла, `0` ошибок консоли. Зафиксируй/обнови `DESIGN.md`.
+
+---
+
+## Режим 3: Цикл самообучения (авто-триггер + `/taste-me learn`)
+
+**Автоматический триггер в конце любой UI-сессии:** если в ходе работы пользователь поправлял интерфейс, выбирал между вариантами, откатил решение или поймал баг вкуса/взаимодействия глазами — **в конце задачи сам предложи 1–5 кандидатов на обучение таблицей** (не дожидаясь ручного вызова `/taste-me learn`, но **никогда не записывая правила втихую без подтверждения**).
+
+### Протокол извлечения и промоушена
+1. **Только реальные сигналы**: правка пользователя, осознанный выбор A vs B, найденный живой дефект на приёмке. Никаких выдуманных правил от себя.
+2. **Фильтр переносимости**: оставляй только то, на чём свежий агент ошибётся на *другом* компоненте или проекте.
+3. **Обобщение до класса** + явное `Why` (словами пользователя или с пометкой *гипотеза*).
+4. **Трёхуровневый промоушен памяти** (после прямого «запиши»):
+   - **Уровень 1 (Локально)**: запись в `<project>/DESIGN.md` → секция «Правила из правок пользователя».
+   - **Уровень 2 (Журнал)**: добавление строки в `~/.agents/skills/taste-me/learned/observations.jsonl` (`id`, `date`, `project`, `scope`, `category`, `rule`, `why`, `count`, `promoted`, `checkable`).
+   - **Уровень 3 (Глобально + код)**: когда правило подтверждено на **2+ проектах** (`count >= 2`) или пользователь явно сказал «навсегда / в глобальный вкус» — запиши его в профильный файл `~/.agents/skills/taste-me/references/*.md`, а если оно измеримо (regex, CSS-паттерн, контраст, AST) — **сразу добавь проверку в `scripts/check-taste.mjs`**, чтобы на всех будущих проектах скилл ловил нарушение автоматически.
