@@ -109,7 +109,24 @@ function checkUiFile(file, text) {
     if (/\btransmission\s*:\s*0?\.[1-9]|\btransmission\s*:\s*1\b/.test(raw) && !text.includes('transmissionResolutionScale')) {
       addFinding('warn', 'no-unscaled-transmission', file, lineNo, 'MeshPhysicalMaterial.transmission > 0 рендерит сцену дважды и роняет FPS на скролле — используй single-pass материал или transmissionResolutionScale <= 0.25');
     }
+
+    // 5. Заглушки демо-текста (ломают ощущение живого продукта)
+    if (/в демо-витрине|в боевой версии|демо-заявка сформирована/i.test(raw)) {
+      addFinding('warn', 'no-demo-placeholders', file, lineNo, 'Обнаружен служебный «демо-текст» — убери его, прототип должен ощущаться как живой продукт');
+    }
   });
+
+  // 6. Синдром SaaS-коробок в одном компоненте
+  const boxCardMatches = (text.match(/rounded-2xl[^"'`]*border|border[^"'`]*rounded-2xl/g) || []).length;
+  if (boxCardMatches >= 5) {
+    addFinding('warn', 'no-saas-box-syndrome', file, 1, `Найдено ${boxCardMatches} однотипных рамок rounded-2xl + border в одном файле — проверь, не выглядит ли секция как шаблонный SaaS`);
+  }
+
+  // 7. 3D Quality Gate: «домик из кубиков»
+  const rawBoxGeoMatches = (text.match(/<boxGeometry\b/g) || []).length;
+  if (rawBoxGeoMatches >= 6 && !/useTexture|MeshPhysicalMaterial|ShaderMaterial|shaderMaterial/.test(text)) {
+    addFinding('warn', '3d-no-raw-boxes', file, 1, `Найдено ${rawBoxGeoMatches} голых <boxGeometry> без текстур/шейдеров — проверь 3D Quality Gate (3d-and-spatial.md)`);
+  }
 }
 
 function checkCssFile(file, text, projectHasCyrillic) {
@@ -232,17 +249,27 @@ function checkThemeJson(file, text) {
 
 const files = walk(rootDir);
 const cyrillic = hasCyrillicInProject(files);
+let sectionCount = 0;
+let mediaCount = 0;
 
 for (const file of files) {
   const ext = path.extname(file);
   const base = path.basename(file);
   if (UI_EXT.has(ext)) {
-    checkUiFile(file, fs.readFileSync(file, 'utf8'));
+    const content = fs.readFileSync(file, 'utf8');
+    sectionCount += (content.match(/<section\b/g) || []).length;
+    mediaCount += (content.match(/<img\b|<video\b|<picture\b|\/media\/|backgroundImage/g) || []).length;
+    checkUiFile(file, content);
   } else if (CSS_EXT.has(ext)) {
     checkCssFile(file, fs.readFileSync(file, 'utf8'), cyrillic);
   } else if (base === 'theme.json') {
     checkThemeJson(file, fs.readFileSync(file, 'utf8'));
   }
+}
+
+// 8. Media Gate: промо-проект из нескольких секций без единого фото/видео
+if (sectionCount >= 3 && mediaCount === 0) {
+  addFinding('warn', 'media-gate', rootDir, 1, `В проекте ${sectionCount} секций, но 0 изображений/видео — проверь Media Gate (anti-slop-krisco.md)`);
 }
 
 const errors = findings.filter((f) => f.severity === 'error');

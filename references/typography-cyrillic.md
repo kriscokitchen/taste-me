@@ -7,9 +7,13 @@
 ## 1. Чёрный список латинских ловушек (НЕ брать для русского текста)
 
 Никогда не ставь на русскоязычные проекты (если клиент не прислал лицензионный кириллический woff2):
-- `Satoshi`, `Cabinet Grotesk`, `Clash Display`, `Switzer`, `General Sans`, `Gambarino` (у Fontshare нет кириллицы ни в одном из 100 семейств);
+- `Satoshi`, `Cabinet Grotesk`, `Clash Display`, `Switzer`, `General Sans`, `Gambarino`, `Boska`, `Zodiak` (у закрытых ITF-семейств на Fontshare нет кириллицы — **но на EN-проектах и латинских логотипах `fontshare.com` является приоритетным источником коммерчески-бесплатных шрифтов**);
 - `PP Editorial New`, `Fraunces`, `Instrument Serif`, `Syne`, `Bricolage Grotesque`, `Newsreader` (нет или неполная кириллица);
-- `Inter`, `Roboto`, `Open Sans`, `Space Grotesk` — запрещены как дефолт в премиальных и редакционных проектах (допустимы только в утилитарных админках/системных UI по явному решению).
+- **Заезженные шаблонные Google Fonts (не предлагать по умолчанию в премиальных проектах):** `Inter`, `Roboto`, `Open Sans`, `Space Grotesk`, `Montserrat`, `Playfair Display`, `Poiret One`, `Yeseva One`, `Oranienbaum`, `Unbounded` (устали и читаются как типовой бесплатный шаблон).
+
+## 1.5. Стандарт отбора шрифтов и флюидной шкалы (25.12.2026)
+- **Источники вдохновения и нешаблонных гарнитур:** `fontshare.com` (100+ семейств под коммерцию — для EN/латиницы), `typewolf.com` (живые редакционные пары дня как визуальный ориентир) и независимые коммерчески-бесплатные (SIL OFL / Free Commercial) студийные кириллические гарнитуры: **`Fixel Display / Fixel Text`** (MacPaw, прямой кириллический аналог `Satoshi`/`Switzer`), **`Viaoda Libre`** (кутюрная антиква в духе `Boska`/`PP Editorial`), **`Brygada 1918`** (авангардная антиква с острым курсивом в духе `GT Super`/`Sentient`), **`Bona Nova SC`** (резная капитель в духе люксовых отелей на Typewolf), **`Geologica`**, **`Wremena`**, **`Vela Sans`**, **`Neutral Face`**, **`Soyuz Grotesk`**.
+- **Флюидная шкала строго по `utopia.fyi`:** размеры текста от `--step--1` до `--step-5` рассчитывать через флюидную модульную шкалу `clamp()` от `390px` до `1440px`, чтобы типографика плавно тянулась от телефона до монитора без ручных скачков на брейкпоинтах.
 
 ---
 

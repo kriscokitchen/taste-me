@@ -1,4 +1,4 @@
-# Taste Me v2
+# Taste Me v2.1
 
 Самообучаемая система визуального вкуса и дизайн-контрактов для ИИ-агентов (Antigravity, Claude Code, Codex CLI, Cursor).
 
@@ -70,6 +70,9 @@ node ~/.agents/skills/taste-me/scripts/check-taste.mjs ./src --json
 - `transform-style: preserve-3d` с анимацией `opacity` на том же контейнере (уплощение 3D в Chromium);
 - `text-transform: uppercase` на eyebrow-подписях и миддоты в UI-тексте;
 - блокирующие флаги на навигации (`busyRef`) и тяжёлый double-pass `transmission` в Three.js без `transmissionResolutionScale`;
+- **Media Gate** (промо-проект из 3+ секций без единого изображения или видео);
+- **3D Quality Gate** (6+ голых `<boxGeometry>` без текстур или шейдеров);
+- синдром SaaS-коробок (перебор однотипных `rounded-2xl border` в одном компоненте) и служебные демо-заглушки в тексте;
 - контраст WCAG AA (`>= 4.5:1`) в `theme.json`.
 
 ## Структура репозитория
@@ -87,8 +90,10 @@ taste-me/
     ├── motion-budget.md              # Физика движения (Emil Kowalski, GSAP, View Transitions)
     ├── anti-slop-krisco.md           # Запреты на шаблоны, оптика поверхностей, цвет и :focus-visible
     ├── react-craft.md                # Композиция React, a11y-чеклист, гигиена <dialog>/<details>/Escape
-    ├── 3d-and-spatial.md             # Процедурный 3D (img2threejs, Three.js / R3F), бесшовный портал 3D -> DOM
-    └── system-adapters.md            # Шаблон DESIGN.md и перенос токенов (CSS, Tailwind v4, React, WP, Filament)
+    ├── 3d-and-spatial.md             # 3D Quality Gate, процедурный 3D (img2threejs, Three.js / R3F), портал 3D -> DOM
+    ├── video-motion.md               # Редакционный видео-стандарт (Remotion / FFmpeg)
+    ├── social-visuals.md             # Визуальный контракт статики для соцсетей
+    └── system-adapters.md            # Шаблон DESIGN.md + styleguide.html и перенос токенов (CSS, Tailwind v4, React, WP, Filament)
 ```
 
 Модули в `references/` устроены по принципу progressive disclosure: агент не грузит все файлы сразу, а открывает только те, что нужны текущей задаче (например, `3d-and-spatial.md` только при работе с WebGL).
