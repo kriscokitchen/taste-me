@@ -127,6 +127,11 @@ function checkUiFile(file, text) {
   if (rawBoxGeoMatches >= 6 && !/useTexture|MeshPhysicalMaterial|ShaderMaterial|shaderMaterial/.test(text)) {
     addFinding('warn', '3d-no-raw-boxes', file, 1, `Найдено ${rawBoxGeoMatches} голых <boxGeometry> без текстур/шейдеров — проверь 3D Quality Gate (3d-and-spatial.md)`);
   }
+
+  // 8. Three.js ShaderMaterial + SRGBColorSpace без возврата sRGB (темнит UI-текстуры)
+  if (/ShaderMaterial\b/.test(text) && /SRGBColorSpace\b/.test(text) && !/colorspace_fragment|1\.0\s*\/\s*2\.2|linearToSRGB/i.test(text)) {
+    addFinding('warn', '3d-shader-srgb', file, 1, 'ShaderMaterial читает SRGBColorSpace-текстуру без sRGB-кодирования — добавь #include <colorspace_fragment> или pow(c, 1.0 / 2.2)');
+  }
 }
 
 function checkCssFile(file, text, projectHasCyrillic) {

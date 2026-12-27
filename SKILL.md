@@ -3,10 +3,10 @@ name: taste-me
 description: >-
   Самообучаемая система визуального вкуса и дизайн-контрактов KRISCO для любых веб-приложений, лендингов, интерактивных книг, 3D-сцен, CMS и интерфейсов. Применяй при вызове /taste-me (новый проект и дизайн-контракт), /taste-me audit (апгрейд живого проекта с авто-линтером и браузерной приёмкой), /taste-me learn (фиксация и промоушен правил вкуса) или команд-модификаторов (/taste-me bolder | quieter | distill | polish | harden). Гарантирует проверенную кириллицу, инженерную физику движения, анти-шаблонность, чистый React/a11y, процедурный 3D (img2threejs + R3F) и перенос токенов в любой стек.
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
-# Taste Me v2.1 — самообучаемая система вкуса KRISCO
+# Taste Me v2.2 — самообучаемая система вкуса KRISCO
 
 Переводит визуальный вкус в точный, проверяемый кодом и переносимый дизайн-контракт (`DESIGN.md` + токены + авто-линтер), который эволюционирует на каждой реальной правке пользователя.
 
@@ -35,6 +35,7 @@ metadata:
 - [references/anti-slop-krisco.md](references/anti-slop-krisco.md) — запреты KRISCO (с точными границами исключений), оптика, цвет, контекстный `:focus-visible`.
 - [references/react-craft.md](references/react-craft.md) — архитектура компонентов (`composition-patterns`), 100-пунктовый чек `web-design-guidelines`, гигиена `<dialog>`/`<details>`/`Escape`.
 - [references/3d-and-spatial.md](references/3d-and-spatial.md) — процедурные 3D-модели из 2D-референсов через `img2threejs` (`https://github.com/img2threejs/img2threejs.git`) + R3F 9.8 + GSAP camera bridge + производительность.
+- [references/scroll-parallax-25d.md](references/scroll-parallax-25d.md) — многослойный 2.5D scroll-parallax (`4K` WebP, `z-scene`/`z-mid`/`z-near`, Z-сэндвич обложка, односторонние переходы, `Lenis` + `GSAP ScrollTrigger` без `GEMINI_API_KEY` под встроенный `image-generator`) + [рецепты промптов](references/scroll-parallax-recipes.md) + локальные скрипты `scripts/parallax/` (`sharp` RGBA-чистка и Playwright WCAG pixel-contrast QA).
 - [references/video-motion.md](references/video-motion.md) — глобальный видео-стандарт KRISCO (Burgundy × Cream `#66001F` / `#FEFCEF`, кириллическая editorial-типографика, `0px` сплит-геометрия, редакционная физика Remotion/FFmpeg).
 - [references/social-visuals.md](references/social-visuals.md) — визуальный контракт KRISCO для статики Threads/Telegram (`generate_image`): запрет ИИ-реализма/макбуков, 3 утверждённых стиля, палитры и правила без повторных перегенераций.
 - [references/system-adapters.md](references/system-adapters.md) — шаблон `DESIGN.md` и адаптеры (Vanilla CSS, Tailwind v4, React/GSAP/3D, WordPress `theme.json`, Laravel Filament).

@@ -1,4 +1,4 @@
-# Taste Me v2.1
+# Taste Me v2.2
 
 Самообучаемая система визуального вкуса и дизайн-контрактов для ИИ-агентов (Antigravity, Claude Code, Codex CLI, Cursor).
 
@@ -71,7 +71,7 @@ node ~/.agents/skills/taste-me/scripts/check-taste.mjs ./src --json
 - `text-transform: uppercase` на eyebrow-подписях и миддоты в UI-тексте;
 - блокирующие флаги на навигации (`busyRef`) и тяжёлый double-pass `transmission` в Three.js без `transmissionResolutionScale`;
 - **Media Gate** (промо-проект из 3+ секций без единого изображения или видео);
-- **3D Quality Gate** (6+ голых `<boxGeometry>` без текстур или шейдеров);
+- **3D Quality Gate** (6+ голых `<boxGeometry>` без текстур или шейдеров) и `ShaderMaterial` + `SRGBColorSpace` без возврата sRGB (`3d-shader-srgb`);
 - синдром SaaS-коробок (перебор однотипных `rounded-2xl border` в одном компоненте) и служебные демо-заглушки в тексте;
 - контраст WCAG AA (`>= 4.5:1`) в `theme.json`.
 
@@ -81,7 +81,12 @@ node ~/.agents/skills/taste-me/scripts/check-taste.mjs ./src --json
 taste-me/
 ├── SKILL.md                          # Основной протокол и режимы работы агента
 ├── scripts/
-│   └── check-taste.mjs               # Исполняемый zero-dependency линтер
+│   ├── check-taste.mjs               # Исполняемый zero-dependency линтер
+│   └── parallax/                     # Локальный 2.5D пайплайн без GEMINI_API_KEY (sharp + Playwright)
+│       ├── layer_pipeline.mjs        # export-base, clean-rgba, inspect-alpha, check-contrast (WCAG 2.1)
+│       ├── qa_capture.mjs            # Multi-viewport QA (1440x900, 1366x768, 390x844, reducedMotion)
+│       ├── package.json              # Только sharp и playwright (без @google/genai)
+│       └── LICENSE                   # Apache-2.0 (адаптация из google-gemini/demolab)
 ├── learned/
 │   └── observations.jsonl            # Журнал подтверждённых уроков самообучения
 └── references/                       # Модули progressive disclosure (читаются по теме)
@@ -91,6 +96,8 @@ taste-me/
     ├── anti-slop-krisco.md           # Запреты на шаблоны, оптика поверхностей, цвет и :focus-visible
     ├── react-craft.md                # Композиция React, a11y-чеклист, гигиена <dialog>/<details>/Escape
     ├── 3d-and-spatial.md             # 3D Quality Gate, процедурный 3D (img2threejs, Three.js / R3F), портал 3D -> DOM
+    ├── scroll-parallax-25d.md        # Многослойный 2.5D scroll-parallax (4K WebP, Lenis + GSAP, без GEMINI_API_KEY)
+    ├── scroll-parallax-recipes.md    # Style Anchors, шаблоны промптов под встроенный image-generator и troubleshooting
     ├── video-motion.md               # Редакционный видео-стандарт (Remotion / FFmpeg)
     ├── social-visuals.md             # Визуальный контракт статики для соцсетей
     └── system-adapters.md            # Шаблон DESIGN.md + styleguide.html и перенос токенов (CSS, Tailwind v4, React, WP, Filament)

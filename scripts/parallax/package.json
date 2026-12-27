@@ -1,0 +1,15 @@
+{
+  "name": "taste-me-parallax-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Local multi-plane RGBA asset pipeline and Playwright WCAG pixel-contrast QA runner (no @google/genai, no GEMINI_API_KEY).",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "playwright": "^1.52.0",
+    "sharp": "^0.35.6"
+  }
+}
