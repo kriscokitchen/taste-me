@@ -1,3 +1,5 @@
 .DS_Store
 *.local
 node_modules/
+learned/local.jsonl
+.update-cache.json

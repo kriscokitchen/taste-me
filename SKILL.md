@@ -3,10 +3,10 @@ name: taste-me
 description: >-
   Самообучаемая система визуального вкуса и дизайн-контрактов KRISCO для любых веб-приложений, лендингов, интерактивных книг, 3D-сцен, CMS и интерфейсов. Применяй при вызове /taste-me (новый проект и дизайн-контракт), /taste-me audit (апгрейд живого проекта с авто-линтером и браузерной приёмкой), /taste-me learn (фиксация и промоушен правил вкуса) или команд-модификаторов (/taste-me bolder | quieter | distill | polish | harden). Гарантирует проверенную кириллицу, инженерную физику движения, анти-шаблонность, чистый React/a11y, процедурный 3D (img2threejs + R3F) и перенос токенов в любой стек.
 metadata:
-  version: "2.2.1"
+  version: "2.3.0"
 ---
 
-# Taste Me v2.2 — самообучаемая система вкуса KRISCO
+# Taste Me v2.3 — самообучаемая система вкуса KRISCO
 
 Переводит визуальный вкус в точный, проверяемый кодом и переносимый дизайн-контракт (`DESIGN.md` + токены + авто-линтер), который эволюционирует на каждой реальной правке пользователя.
 
@@ -26,6 +26,7 @@ metadata:
 | `/taste-me learn` | Извлечение правил вкуса из правок сессии → `DESIGN.md` / `learned/observations.jsonl` / `references/` / `check-taste.mjs` |
 | `/taste-me bolder` / `quieter` | Усилить характер и контраст или успокоить перегруженный экран в рамках `DESIGN.md` |
 | `/taste-me distill` / `polish` / `harden` | Убрать лишнюю сложность / сделать финишную оптическую полировку / укрепить a11y, адаптив, крайние случаи и клавиатуру |
+| `/taste-me update` | Принудительно проверить наличие новой версии (`scripts/check-update.mjs --force`) и обновить навык |
 
 ## Модули (Progressive Disclosure — читай только нужные)
 
@@ -39,8 +40,15 @@ metadata:
 - [references/video-motion.md](references/video-motion.md) — глобальный видео-стандарт KRISCO (Burgundy × Cream `#66001F` / `#FEFCEF`, кириллическая editorial-типографика, `0px` сплит-геометрия, редакционная физика Remotion/FFmpeg).
 - [references/social-visuals.md](references/social-visuals.md) — визуальный контракт KRISCO для статики Threads/Telegram (`generate_image`): запрет ИИ-реализма/макбуков, 3 утверждённых стиля, палитры и правила без повторных перегенераций.
 - [references/system-adapters.md](references/system-adapters.md) — шаблон `DESIGN.md` и адаптеры (Vanilla CSS, Tailwind v4, React/GSAP/3D, WordPress `theme.json`, Laravel Filament).
-- **Исполняемый линтер**: `node ~/.agents/skills/taste-me/scripts/check-taste.mjs <dir>` — прогоняет измеримые правила вкуса за секунду и выдаёт `file:line`.
-- **Память самообучения**: `learned/observations.jsonl` — журнал подтверждённых правил и счётчик их промоушена.
+- **Исполняемый линтер**: `node ~/.agents/skills/taste-me/scripts/check-taste.mjs <dir>` — прогоняет измеримые правила вкуса за секунду и выдаёт `file:line` (плюс тихо проверяет обновления по 24ч кэшу).
+- **Проверка обновлений**: `node ~/.agents/skills/taste-me/scripts/check-update.mjs [--force] [--json]` — сверяет версию с единым публичным реестром KRISCO (таймаут 1.5 сек, общий кэш 24ч, без телеметрии, отключается `KRISCO_NO_UPDATE_CHECK=1`).
+- **Память самообучения**: `learned/observations.jsonl` (база релизов KRISCO) + `learned/local.jsonl` (локальные уроки пользователя в `.gitignore` — не затираются и не конфликтуют при `git pull`).
+
+## Актуализация навыка (24ч кэш, офлайн-безопасно)
+
+- В начале новой сессии `/taste-me` (или автоматически при запуске `check-taste.mjs`) выполни `node ~/.agents/skills/taste-me/scripts/check-update.mjs --quiet`.
+- Если в выводе появился блок `[update]` — **один раз** покажи его пользователю (новая версия, 2–3 ключевых изменения и команда `git -C <путь> pull --ff-only` либо ссылка) и предложи обновить по его подтверждению. **Никогда не блокируй основную задачу** и **не проси обход sandbox** ради фоновой проверки.
+- При явном вызове `/taste-me update` запусти `node ~/.agents/skills/taste-me/scripts/check-update.mjs --force` и при согласии пользователя выполни `git -C <путь-к-скиллу> pull --ff-only` (локальные уроки в `learned/local.jsonl` сохранятся).
 
 ---
 
@@ -73,5 +81,5 @@ metadata:
 3. **Обобщение до класса** + явное `Why` (словами пользователя или с пометкой *гипотеза*).
 4. **Трёхуровневый промоушен памяти** (после прямого «запиши»):
    - **Уровень 1 (Локально)**: запись в `<project>/DESIGN.md` → секция «Правила из правок пользователя».
-   - **Уровень 2 (Журнал)**: добавление строки в `~/.agents/skills/taste-me/learned/observations.jsonl` (`id`, `date`, `project`, `scope`, `category`, `rule`, `why`, `count`, `promoted`, `checkable`).
+   - **Уровень 2 (Журнал)**: добавление строки в `~/.agents/skills/taste-me/learned/local.jsonl` (в `.gitignore`, безопасно переживает `git pull`; автор релизов переносит проверенные правила в общий `learned/observations.jsonl`). Формат строки: `id`, `date`, `project`, `scope`, `category`, `rule`, `why`, `count`, `promoted`, `checkable`.
    - **Уровень 3 (Глобально + код)**: когда правило подтверждено на **2+ проектах** (`count >= 2`) или пользователь явно сказал «навсегда / в глобальный вкус» — запиши его в профильный файл `~/.agents/skills/taste-me/references/*.md`, а если оно измеримо (regex, CSS-паттерн, контраст, AST) — **сразу добавь проверку в `scripts/check-taste.mjs`**, чтобы на всех будущих проектах скилл ловил нарушение автоматически.

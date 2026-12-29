@@ -1,4 +1,4 @@
-# Taste Me v2.2
+# Taste Me v2.3
 
 Самообучаемая система визуального вкуса и дизайн-контрактов для ИИ-агентов (Antigravity, Claude Code, Codex CLI, Cursor).
 
@@ -31,8 +31,12 @@ git clone https://github.com/kriscokitchen/taste-me.git ~/.claude/skills/taste-m
 ### Обновление
 
 ```bash
-git -C ~/.agents/skills/taste-me pull
+git -C ~/.agents/skills/taste-me pull --ff-only
 ```
+
+Или просто напиши агенту `/taste-me update` — навык проверит единый реестр версий, покажет, что нового, и обновится по твоему подтверждению. Локальные уроки из `/taste-me learn` пишутся в `learned/local.jsonl` (в `.gitignore`), поэтому при обновлении не возникает git-конфликтов.
+
+Отключить автоматическую 24-часовую проверку обновлений: `export KRISCO_NO_UPDATE_CHECK=1`.
 
 ## Как пользоваться
 
@@ -46,6 +50,7 @@ git -C ~/.agents/skills/taste-me pull
 | `/taste-me distill` | Упростить структуру и убрать лишнюю сложность |
 | `/taste-me polish` | Финишная оптическая полировка: радиусы, тени, фокусы, выравнивание |
 | `/taste-me harden` | Укрепить адаптив, клавиатурную навигацию, `<dialog>`, `Escape` и крайние случаи |
+| `/taste-me update` | Проверить выход новой версии по реестру и обновить навык |
 
 ## Авто-линтер вкуса (`check-taste.mjs`)
 
@@ -82,6 +87,7 @@ taste-me/
 ├── SKILL.md                          # Основной протокол и режимы работы агента
 ├── scripts/
 │   ├── check-taste.mjs               # Исполняемый zero-dependency линтер
+│   ├── check-update.mjs              # Тихая проверка обновлений (24ч кэш, без телеметрии)
 │   └── parallax/                     # Локальный 2.5D пайплайн без GEMINI_API_KEY (sharp + Playwright)
 │       ├── layer_pipeline.mjs        # export-base, clean-rgba, inspect-alpha, check-contrast (WCAG 2.1)
 │       ├── qa_capture.mjs            # Multi-viewport QA (1440x900, 1366x768, 390x844, reducedMotion)

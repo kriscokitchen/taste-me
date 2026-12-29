@@ -9,6 +9,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { maybeNotifyUpdate } from './check-update.mjs';
 
 const args = process.argv.slice(2);
 const asJson = args.includes('--json');
@@ -282,12 +283,18 @@ const warns = findings.filter((f) => f.severity === 'warn');
 
 if (asJson) {
   console.log(JSON.stringify({ rootDir, cyrillic, errors: errors.length, warns: warns.length, findings }, null, 2));
-} else if (findings.length === 0) {
-  console.log(`check-taste: CLEAN (${files.length} файлов проверено, кириллица: ${cyrillic ? 'да' : 'нет'})`);
 } else {
-  console.log(`check-taste: найдено ${errors.length} error, ${warns.length} warn (${files.length} файлов):`);
-  for (const f of findings) {
-    console.log(`  [${f.severity.toUpperCase()}] ${f.file}:${f.line} (${f.rule}) — ${f.message}`);
+  if (findings.length === 0) {
+    console.log(`check-taste: CLEAN (${files.length} файлов проверено, кириллица: ${cyrillic ? 'да' : 'нет'})`);
+  } else {
+    console.log(`check-taste: найдено ${errors.length} error, ${warns.length} warn (${files.length} файлов):`);
+    for (const f of findings) {
+      console.log(`  [${f.severity.toUpperCase()}] ${f.file}:${f.line} (${f.rule}) — ${f.message}`);
+    }
+  }
+  const updateNotice = await maybeNotifyUpdate();
+  if (updateNotice) {
+    console.log(`\n${updateNotice}`);
   }
 }
 
