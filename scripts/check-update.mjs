@@ -32,7 +32,8 @@ const DEFAULT_URLS = [
 
 const CACHE_TTL_OK_SEC = 24 * 60 * 60;      // 24 часа для успешного ответа
 const CACHE_TTL_OFFLINE_SEC = 60 * 60;      // 1 час паузы при офлайне / sandbox
-const HTTP_TIMEOUT_MS = 1500;
+const HTTP_TIMEOUT_MS = 3000;
+const HTTP_TIMEOUT_FORCE_MS = 5000;
 
 export function parseSemver(version) {
   if (!version || typeof version !== 'string') return null;
@@ -110,7 +111,7 @@ function registryUrls() {
   return override ? [override] : DEFAULT_URLS;
 }
 
-async function fetchJsonWithTimeout(url) {
+async function fetchJsonWithTimeout(url, timeoutMs = HTTP_TIMEOUT_MS) {
   if (url.startsWith('file://')) {
     const filePath = fileURLToPath(url);
     return JSON.parse(fs.readFileSync(filePath, 'utf8'));
@@ -119,7 +120,7 @@ async function fetchJsonWithTimeout(url) {
     return JSON.parse(fs.readFileSync(url, 'utf8'));
   }
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), HTTP_TIMEOUT_MS);
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const res = await fetch(url, {
       signal: controller.signal,
@@ -135,10 +136,10 @@ async function fetchJsonWithTimeout(url) {
   }
 }
 
-async function fetchRegistry(skillName) {
+async function fetchRegistry(skillName, timeoutMs = HTTP_TIMEOUT_MS) {
   for (const url of registryUrls()) {
     try {
-      const data = await fetchJsonWithTimeout(url);
+      const data = await fetchJsonWithTimeout(url, timeoutMs);
       if (data && typeof data === 'object' && data.skills && typeof data.skills === 'object') {
         return { registry: data, source: url };
       }
@@ -216,7 +217,8 @@ export async function checkUpdate({
   }
 
   if (!registry) {
-    const fetched = await fetchRegistry(skillName);
+    const timeoutMs = force ? HTTP_TIMEOUT_FORCE_MS : HTTP_TIMEOUT_MS;
+    const fetched = await fetchRegistry(skillName, timeoutMs);
     registry = fetched.registry;
     source = fetched.source;
     if (!registry) {
